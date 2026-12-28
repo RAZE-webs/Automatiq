@@ -63,7 +63,7 @@ function handle(t) {
   const n = norm(t).trim();
   if (busy) return say("Ještě odesílám, chvilku strpení.");
   if (!lead) {
-    const r = E.reply(t);
+    const r = (window.AQ_ADVISOR || E).reply(t);
     if (r.action === "lead") return start();
     if (r.action === "reset") return restart();
     return say(r.text);
