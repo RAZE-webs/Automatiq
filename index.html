@@ -130,6 +130,8 @@ dialog .btn{margin:20px 10px 0 0}.close{display:block;margin-left:auto;margin-bo
 </div></section>
 <dialog id="detail" aria-labelledby="dtitle"></dialog>
 
+<section id="cenik" hidden><div class="wrap"><h2>Ceník</h2><p style="margin-bottom:24px">Testovací návrh, neschváleno. Konečná cena závisí na zadání. Hosting, licence a API se platí zvlášť. PREMIUM: individuálně.</p><div class="grid" id="prices"></div></div></section>
+
 <section id="postup"><div class="wrap reveal">
 <h2>Jak to funguje</h2>
 <ol class="grid steps">
@@ -287,5 +289,13 @@ form.addEventListener("submit", async e => {
 <script src="chat-pricing.js"></script>
 <script src="chat-advisor.js"></script>
 <script src="chat.js"></script>
+<script>
+if (window.AQ_PRICES && new URLSearchParams(location.search).has("test")) {
+  const P = window.AQ_PRICES, kc = n => n.toLocaleString("cs-CZ") + " Kč";
+  document.querySelector("#prices").innerHTML = window.AQ_KB.topics.map((t, i) => `<div class="card"><h3>${t.n}</h3><p>${P.list[i] ? `START od ${kc(P.list[i][0])}<br>PRO od ${kc(P.list[i][1])}` : "Individuálně"}</p></div>`).join("") +
+    `<div class="card"><h3>Měsíční správa</h3><p>START ${kc(P.monthly.START)}<br>PRO ${kc(P.monthly.PRO)}</p></div>`;
+  document.querySelector("#cenik").hidden = false;
+}
+</script>
 </body>
 </html>
